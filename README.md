@@ -1,6 +1,6 @@
 # Satellite Telemetry Dashboard
 
-Full-stack CRUD satellite telemetry application with a Go/SQLite backend (`localhost:8080`) and a React/TypeScript frontend (`localhost:5173`). Supports creating telemetry entries, deleting entries with immediate UI synchronization, and filtering records by `satelliteId` and `status`.
+Full-stack CRUD satellite telemetry application with a Go/SQLite backend (`localhost:8080`) and a React/TypeScript frontend (`localhost:5173`). Supports creating telemetry entries, filtering records by `satelliteId` and `status`, and deleting entries. Changes are reflected immediate on the frontend via state management.
 
 ## Prerequisites
 
@@ -54,6 +54,7 @@ The UI listens on `http://localhost:5173`.
 4. Delete a row and verify that the table updates without refreshing the browser.
 
 ## Assumptions & Future Improvements
+- **Not a production-ready app**: As will be mentioned in other upcoming points, this is not a production-ready app. There would be many other changes needed (authentication, testing, containerization, CI/CD, and more) to make this a robust app.
 - **Status field consistency:** Filtering uses a dropdown (`<select>`), while creation/entry allows free-text `status` input. With more time, I would unify both sides around a single controlled set of allowed statuses (enforced in both the UI and backend).
 - **CORS configuration:** CORS is currently allowlisted for `http://localhost:5173`. Deploying the frontend to another origin requires updating the allowed origins (ideally via configuration/environment variables).
 - **Read-side timestamp validation:** Timestamps are validated and normalized to UTC RFC 3339 on `POST /telemetry`, but not on read. Manual DB interaction or requests to the backend locally via `curl` with malformed timestamps would percolate into the application. Adding read-side checks for this formatting would harden that path.
@@ -61,4 +62,4 @@ The UI listens on `http://localhost:5173`.
 - **Testing coverage:** Verification was primarily manual under time constraints. I would add automated backend tests for `GET`/`POST`/`DELETE` (including query combinations, invalid IDs, `404`s, and idempotent seeding) plus React component/integration tests for form submission, filtering, and delete state updates.
 - **UI polish & and code cleanliness:** Given limited recent frontend work, I prioritized end-to-end functionality over visual design. A follow-up pass would clean up layout spacing, responsive behavior, loading indicators (avoiding full-table flicker on filter updates), and the code itself would have more appropriate organization and abstracting. 
 - **Database concurrency & deployment lifecycle:** SQLite (`satellites.db`) is suitable for a single-user local run, not multi-writer cloud scale or ephemeral disks; production would move to a managed database, migrations, and environment-driven config.
-- **Security & contract hardening:** The API currently assumes a trusted local environment without authentication.
+- **Security:** The API currently assumes a trusted local environment without authentication.

@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-The UI listens on `http://localhost:5173`.
+The UI listens on `http://localhost:5173`. Navgiate to this URL in browser to interact!
 
 ## API & Features
 

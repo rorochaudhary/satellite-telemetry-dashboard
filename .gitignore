@@ -1,0 +1,6 @@
+GSW_Test.pdf
+# backend
+./backend/satellites.db
+./backend/*.db-journal 
+./backend/*.db-wal
+./backend/*.db-shm
